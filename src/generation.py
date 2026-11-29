@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from src.retrieval import RetrievedPassage
+import requests
 
 
 class OllamaGenerator:
@@ -10,30 +11,34 @@ class OllamaGenerator:
         self.timeout = timeout
 
     def _generate(self, prompt: str) -> str:
-        import requests
-
-        response = requests.post(
-            f"{self.base_url}/api/chat",
-            json={
-                "model": self.model,
-                "stream": False,
-                "messages": [
-                    {
-                        "role": "system",
-                        "content": (
-                            "Answer only from the provided paper passages. Cite each "
-                            "claim using the exact [filename, p. N] marker next to the "
-                            "claim. If evidence is missing or unclear, say so plainly. "
-                            "Never invent facts, quotations, or citations."
-                        ),
-                    },
-                    {"role": "user", "content": prompt},
-                ],
-            },
-            timeout=self.timeout,
-        )
-        response.raise_for_status()
-        payload = response.json()
+        try:
+            response = requests.post(
+                f"{self.base_url}/api/chat",
+                json={
+                    "model": self.model,
+                    "stream": False,
+                    "messages": [
+                        {
+                            "role": "system",
+                            "content": (
+                                "Answer only from the provided paper passages. Cite each "
+                                "claim using the exact [filename, p. N] marker next to the "
+                                "claim. If evidence is missing or unclear, say so plainly. "
+                                "Never invent facts, quotations, or citations."
+                            ),
+                        },
+                        {"role": "user", "content": prompt},
+                    ],
+                },
+                timeout=self.timeout,
+            )
+            response.raise_for_status()
+            payload = response.json()
+        except requests.RequestException as exc:
+            raise RuntimeError(
+                f"Could not reach Ollama at {self.base_url}. Start Ollama and "
+                f"make sure model '{self.model}' is available."
+            ) from exc
         try:
             return str(payload["message"]["content"]).strip()
         except (KeyError, TypeError) as exc:

@@ -41,6 +41,12 @@ class PaperIndex:
         )
         self._embeddings = SentenceTransformerEmbeddings(embedding_model)
 
+    def close(self) -> None:
+        """Release the persistent vector store before directory cleanup."""
+        close = getattr(self._client, "close", None)
+        if close is not None:
+            close()
+
     def add_pages(
         self, pages: list[PageText], filename: str, chunk_size: int, overlap: int
     ) -> int:

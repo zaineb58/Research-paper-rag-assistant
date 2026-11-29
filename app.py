@@ -52,7 +52,10 @@ def _render_chat(index: PaperIndex, generator: OllamaGenerator, config: AppConfi
                     document_ids=selected_ids or None,
                 )
                 if passages:
-                    answer = generator.answer(question, passages)
+                    try:
+                        answer = generator.answer(question, passages)
+                    except RuntimeError as exc:
+                        answer = f"Answer generation is unavailable: {exc}"
                 else:
                     answer = (
                         "I couldn't find enough relevant evidence in the indexed papers "
@@ -170,7 +173,11 @@ def main() -> None:
                 if not passages:
                     st.warning("No passages were found for the selected papers.")
                 else:
-                    st.markdown(generator.compare(selected_names, passages))
+                    try:
+                        comparison = generator.compare(selected_names, passages)
+                    except RuntimeError as exc:
+                        comparison = f"Answer generation is unavailable: {exc}"
+                    st.markdown(comparison)
                     st.markdown("**Retrieved source passages**")
                     _show_passages(passages)
 

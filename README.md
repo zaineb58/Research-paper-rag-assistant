@@ -28,19 +28,20 @@ it does not keep copies of the original PDFs.
 - A chat model pulled into Ollama, such as `llama3.2`
 - Enough local memory for the embedding and chat models
 
-The compatible package ranges are listed in `requirements.txt`: Streamlit
-1.41+, PyMuPDF 1.25+, Sentence Transformers 3.3+, ChromaDB 0.6+, Requests
-2.32+, and Pytest 8.3+. Embeddings use
+Pinned package versions are listed in `requirements.txt`. Embeddings use
 `sentence-transformers/all-MiniLM-L6-v2` by default. On its first run, this
 model is downloaded from Hugging Face.
 
 ## Run locally
 
-Create a virtual environment and install the dependencies:
+### Windows
+
+Use Python 3.11:
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
@@ -60,6 +61,28 @@ streamlit run app.py
 
 Open the local URL printed by Streamlit. The app reads settings from `.env`
 when that file exists; environment variables set in the shell take precedence.
+
+### Linux
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+cp .env.example .env
+```
+
+In separate terminals:
+
+```bash
+ollama pull llama3.2
+ollama serve
+```
+
+```bash
+source .venv/bin/activate
+streamlit run app.py
+```
 
 ## Using the app
 
@@ -98,6 +121,12 @@ To run it:
 
 ```powershell
 python scripts/run_evaluation.py
+```
+
+Retrieval can be checked without Ollama:
+
+```powershell
+python scripts/run_evaluation.py --retrieval-only
 ```
 
 The script builds a temporary index, reports per-question and mean Recall@K,

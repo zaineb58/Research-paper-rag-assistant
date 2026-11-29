@@ -20,6 +20,9 @@ is at source-and-page level; each gold page is a relevant retrieval hit. The
 dataset should be expanded with manually verified questions for real papers
 before drawing conclusions about application quality.
 
+Use `python scripts/run_evaluation.py --retrieval-only` for the repeatable
+retrieval-only portion when Ollama is unavailable.
+
 ## Answer grounding rubric (manual)
 
 Review a sample of generated answers alongside the retrieved passage viewer.

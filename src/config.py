@@ -10,6 +10,7 @@ load_dotenv()
 
 @dataclass(frozen=True)
 class AppConfig:
+    random_seed: int = int(os.getenv("RANDOM_SEED", "42"))
     chunk_size: int = 900
     chunk_overlap: int = 150
     top_k: int = 5
