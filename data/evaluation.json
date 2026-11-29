@@ -1,0 +1,34 @@
+{
+  "description": "Synthetic, manually checked evaluation corpus; not claims about a published paper.",
+  "fixture": {
+    "source": "evaluation_fixture.pdf",
+    "pages": [
+      {
+        "page": 1,
+        "text": "This example study investigates whether spaced practice improves retention of unfamiliar technical terms in adult learners."
+      },
+      {
+        "page": 2,
+        "text": "The study used 48 adult volunteers who were randomly assigned to either a spaced-practice group or a single-session group. The authors note that the small volunteer sample and the short two-week follow-up limit generalization."
+      }
+    ]
+  },
+  "k": 3,
+  "questions": [
+    {
+      "question": "What was the research objective?",
+      "relevant_source_pages": ["evaluation_fixture.pdf|1"],
+      "expected_answer": "To investigate whether spaced practice improves retention of unfamiliar technical terms in adult learners."
+    },
+    {
+      "question": "How many participants were included?",
+      "relevant_source_pages": ["evaluation_fixture.pdf|2"],
+      "expected_answer": "The study included 48 adult volunteers."
+    },
+    {
+      "question": "What limitation did the authors report?",
+      "relevant_source_pages": ["evaluation_fixture.pdf|2"],
+      "expected_answer": "The small volunteer sample and two-week follow-up limit generalization."
+    }
+  ]
+}
